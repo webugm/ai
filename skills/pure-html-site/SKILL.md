@@ -120,6 +120,11 @@ skills/pure-html-site/SKILL.md   本技能
 - iframe 高度固定（依表單長度調整）或由 GAS 用 postMessage 回報高度；
   下方保留「無法顯示？點此開啟」備援連結（target="_top"）。
 - ALLOWALL 代表任何網站都能嵌：公開表單可以，管理頁面不要放行。
+- 兩種嵌法：(1) 區塊嵌入：頁面有標題說明，iframe 固定高度放中間，
+  下方接頁尾；(2) 整頁嵌入（比照 Google Sites 整頁嵌入）：選單以下
+  全部給 iframe（body flex column + height:100dvh，main flex:1），
+  不放標題與頁尾，表單在 iframe 內捲動。系統型頁面（報名、訂單、
+  打卡）適合整頁嵌入；需要先說明再填的表單適合區塊嵌入。
 
 ## include.js 的職責（不要隨意改行為）
 

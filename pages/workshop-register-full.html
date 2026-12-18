@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muse AI 快速上手研習報名（整頁嵌入）｜郭俊良老師 AI 教室</title>
+  <meta name="description" content="Muse AI 快速上手研習線上報名，整頁嵌入版">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <style>
+    /* 整頁嵌入：比照 Google Sites「整頁嵌入」，選單以下全部給 iframe */
+    body.page-full-embed {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    .page-full-embed main.full-embed {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+    .page-full-embed iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .page-full-embed .embed-fallback {
+      flex: none;
+      margin: 0;
+      padding: 6px 16px;
+      font-size: 15px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--card);
+      border-top: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body class="page-full-embed">
+  <div data-include="menu"></div>
+
+  <main class="full-embed">
+    <iframe
+      src="https://script.google.com/macros/s/AKfycbwKHhd3C2awh4WiWQvros0VISKtA1FAOgFCvqF5twlkpEsmpyHp6U1z_JJlrf_Qyvun/exec"
+      title="Muse AI 快速上手研習報名表單"></iframe>
+  </main>
+
+  <p class="embed-fallback">
+    表單無法顯示？
+    <a href="https://script.google.com/macros/s/AKfycbwKHhd3C2awh4WiWQvros0VISKtA1FAOgFCvqF5twlkpEsmpyHp6U1z_JJlrf_Qyvun/exec" target="_top">點此直接開啟報名表單</a>
+  </p>
+
+  <script src="../assets/js/include.js"></script>
+</body>
+</html>
