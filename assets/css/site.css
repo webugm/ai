@@ -70,6 +70,40 @@ body {
 }
 .include-fallback { padding: 12px 20px; color: var(--muted); }
 
+/* ===== 兩層選單：下拉子選單（menu.html 的 .nav-group） ===== */
+.nav-group { position: relative; }
+.nav-group-toggle {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font-size: 18px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.nav-group-toggle:hover { background: #ccfbf1; }
+.nav-group-toggle.active { background: var(--brand); color: #fff; font-weight: 700; }
+.nav-submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  padding: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  z-index: 60;
+}
+.nav-submenu a { display: block; white-space: nowrap; }
+@media (min-width: 721px) {
+  .nav-group:hover .nav-submenu,
+  .nav-group:focus-within .nav-submenu,
+  .nav-group.open .nav-submenu { display: block; }
+}
+
 @media (max-width: 720px) {
   .nav-toggle { display: block; }
   .site-nav {
@@ -80,6 +114,15 @@ body {
   }
   .site-nav.open { display: flex; }
   .site-nav a { padding: 12px 14px; }
+  .nav-group-toggle { width: 100%; text-align: left; padding: 12px 14px; }
+  .nav-submenu {
+    position: static;
+    min-width: 0;
+    border: 0;
+    box-shadow: none;
+    padding: 0 0 0 20px;
+  }
+  .nav-group.open .nav-submenu { display: block; }
 }
 
 /* ===== 內容區 ===== */

@@ -64,6 +64,27 @@ skills/pure-html-site/SKILL.md   本技能
 - 外部網址必須是使用者提供的或查證過的，不准自己猜網址、不准放假連結/placeholder。
 - 外連之後改成站內頁時：只改 menu.html 那一行（外連改 data-path），其他頁面不動。
 
+### 兩層選單（下拉子選單）
+
+選單最多兩層，第一層建議不超過 6–7 項；三層以上不要做
+（手機難點、學員易迷路），頁面多時用兩層選單＋分類頁卡片。
+分組寫法（子選單內一樣混放站內頁與外連）：
+
+```html
+<div class="nav-group">
+  <button class="nav-group-toggle" type="button" aria-expanded="false">課程 ▾</button>
+  <div class="nav-submenu">
+    <a data-path="pages/ai-video.html">AI 影片輕鬆玩</a>
+    <a data-path="pages/workshop-register-full.html">研習報名</a>
+    <a href="https://example.com/" target="_blank" rel="noopener noreferrer">外部資源 ↗</a>
+  </div>
+</div>
+```
+
+電腦版 hover/點擊展開，手機版在漢堡選單內點按手風琴展開；
+目前頁在子選單時父層按鈕自動標示 active（site.css + include.js 已支援，
+不要自己再寫一套）。
+
 ## 每支頁面的固定骨架
 
 新增頁面一律從 `_template.html` 複製，骨架如下（子資料夾頁面路徑加 `../`）：

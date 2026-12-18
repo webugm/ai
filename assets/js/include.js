@@ -20,7 +20,29 @@
       if (normalize(url.pathname) === normalize(location.pathname)) {
         a.classList.add("active");
         a.setAttribute("aria-current", "page");
+        // 目前頁在子選單裡時，父層分組按鈕也標示
+        var group = a.closest(".nav-group");
+        if (group) {
+          var gt = group.querySelector(".nav-group-toggle");
+          if (gt) gt.classList.add("active");
+        }
       }
+    });
+    // 兩層選單：分組按鈕點按展開/收合（手機手風琴；電腦版另有 hover）
+    container.querySelectorAll(".nav-group-toggle").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var group = btn.closest(".nav-group");
+        var willOpen = !group.classList.contains("open");
+        container.querySelectorAll(".nav-group.open").forEach(function (g) {
+          g.classList.remove("open");
+          var b = g.querySelector(".nav-group-toggle");
+          if (b) b.setAttribute("aria-expanded", "false");
+        });
+        if (willOpen) {
+          group.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
     });
     // 手機版選單開合
     var toggle = container.querySelector(".nav-toggle");
