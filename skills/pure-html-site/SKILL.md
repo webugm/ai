@@ -156,3 +156,32 @@ skills/pure-html-site/SKILL.md   本技能
 - 推送方式（直接推 main 或開 PR）依使用者當次指示；沒指示就先回報改了什麼再問。
 - 回報格式：改了哪些檔案、選單有無變動、預覽網址或路徑、驗證結果。
   不要只說「完成了」。
+
+## 複製到新專案／打包成 zip（比照辦理）
+
+這套骨架可整包複製給其他專案：開新 repo（Public）→ 解壓範本包 → 改專案專屬檔 →
+推上 GitHub → Settings → Pages 啟用（main / root）→ 綁自訂網域（若有）→ 驗證選單與外連。
+
+打包時依「適合打包性」分三類處理，不可整包原樣複製：
+
+### 1. 直接打包（通用，不用改）
+- `AGENTS.md`、`CLAUDE.md`、`GEMINI.md`、`skills/pure-html-site/SKILL.md`（agent 規則）
+- `assets/js/include.js`、`assets/css/site.css`（機制與基本樣式，顏色可再調）
+- `_template.html`、`.nojekyll`（空檔，確保純 HTML 直接發布）
+
+### 2. 打包但必須改成範例值（專案專屬）
+- `CNAME`：**最容易出錯**。它綁的是原專案網域，原樣複製會讓新站搶舊站網域。
+  範本包只放 `CNAME.example`；新專案有自訂網域才改名為 `CNAME` 並填自己的網域，
+  用 github.io 預設網址就不要有 CNAME 檔。
+- `partials/menu.html`、`partials/footer.html`：網站名稱、選單項目、LINE/外連、頁腳品牌，
+  範本中一律用「你的網站名稱」「@your-line-id」等範例值。
+- `index.html`、`pages/*.html`：標題、內文、圖片、電話、地址、帳號等內容全部範例化。
+- `README.md`：改成新專案名稱與網址。
+
+### 3. 不可打包
+- `.git/`、同步紀錄（`*.muse-github-snapshot-sync.json`）、暫存檔、編輯器設定
+- 密碼、API 金鑰、學員個資、未公開資料（repo 是 Public，放了等於公開）
+- 原專案專屬圖片與大檔案（新專案自己放 `assets/images/`）
+
+打包完成後檢查：全包搜尋原專案的網域、LINE ID、品牌名、電話，確認零殘留；
+解壓到新資料夾用 http 預覽，選單、子頁、active 標示都正常，才算範本可用。
