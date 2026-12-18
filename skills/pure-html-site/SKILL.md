@@ -13,8 +13,9 @@ description: 維護 GitHub Pages 純 HTML 網站：共用選單只放在 partial
 1. **純 HTML**：只用 HTML + CSS + 原生 JavaScript。不引入框架（React/Vue 等）、
    不用建置工具（npm build、Webpack 等）、不用 Jekyll 等靜態產生器，
    除非使用者明確要求改變架構。理由：AI 產純 HTML 最快，任何 agent 都能直接改。
-2. **檔案放 GitHub，GitHub Pages 發布**。沒有後端、沒有資料庫；
-   需要登入/存資料的功能（報名、訂單等）一律外連到既有系統（GAS、PHP 平台），不在本站實作。
+2. **檔案放 GitHub，GitHub Pages 發布**。本站是靜態殼，沒有後端、沒有資料庫；
+   需要登入/存資料的功能（報名、訂單等）不在本站實作，改用 iframe 嵌入既有系統
+   （GAS、PHP 平台）或外連。iframe 嵌入規範見下方「嵌入外部系統」。
 3. **選單只有一支**：`partials/menu.html`。任何頁面都不准複製選單內容進去，
    頁面只放載入點，由 `assets/js/include.js` 載入。改選單 = 只改這一支，全站同步。
 4. **選單可混放三種連結**：站內頁、外連（新分頁）、外連（同分頁，少用），寫法見下方。
@@ -104,6 +105,21 @@ skills/pure-html-site/SKILL.md   本技能
   `allowfullscreen`、`loading="lazy"`；直式 Shorts 用 9:16 容器、橫式用 16:9 容器，
   iframe 寬高 100%、border 0；下方保留「在 YouTube 開啟 ↗」外部連結。
   本地/Muse 預覽播不了（錯誤 153）是正常的，部署到 GitHub Pages 後可播，不要因此改做法。
+
+## 嵌入外部系統（iframe 嵌 GAS 等）
+
+- 靜態頁面可用 iframe 嵌 GAS Web App（報名、訂單），訪客看起來是同一個網站，
+  資料仍存在 GAS 那邊。GAS 端 doGet 必須加
+  `setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)` 才嵌得進來。
+- iframe 內的外連用 `target="_top"` 跳出整個頁面；社群 App 內建瀏覽器
+  （FB/LINE）常擋 `_blank` 彈窗，`_top` 較可靠。這是自架頁面勝過
+  Google Sites 嵌入沙箱的地方（Sites 嵌入內容的外連常被擋）。
+  本站 iframe 不要加 sandbox 屬性，否則又把外連擋回去。
+- 免登入的公開表單最適合 iframe；需要 Google/LINE 登入的流程，
+  登入按鈕用 `target="_top"` 跳出去登入，避免 iframe 內被第三方 cookie 擋。
+- iframe 高度固定（依表單長度調整）或由 GAS 用 postMessage 回報高度；
+  下方保留「無法顯示？點此開啟」備援連結（target="_top"）。
+- ALLOWALL 代表任何網站都能嵌：公開表單可以，管理頁面不要放行。
 
 ## include.js 的職責（不要隨意改行為）
 
