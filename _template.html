@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!--
+  新增頁面範本：複製這支到 pages/ 改檔名（英文小寫加連字號），
+  改 title、description、main 內容，再到 partials/menu.html 加一行連結。
+  放在 pages/ 時，css/js 路徑用 ../assets/...；放在根目錄時用 assets/...
+  完整規則見 skills/pure-html-site/SKILL.md
+-->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>頁面標題｜郭俊良老師 AI 教室</title>
+  <meta name="description" content="一句話說明這一頁">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <div data-include="menu"></div>
+
+  <main class="page-xxx">
+    <h1>頁面標題</h1>
+    <p class="lead">開頭一句話。</p>
+    <!-- 頁面內容。專屬 CSS 請限定在 .page-xxx 底下，不要改 body/nav/a 等裸標籤。 -->
+  </main>
+
+  <div data-include="footer"></div>
+  <script src="../assets/js/include.js"></script>
+</body>
+</html>

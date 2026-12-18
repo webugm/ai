@@ -1,0 +1,129 @@
+/* 全站樣式：選單、頁尾、基本排版。頁面專屬樣式請寫在該頁並限定 class，不要改這裡的裸標籤。 */
+:root {
+  --brand: #0f766e;
+  --brand-dark: #115e59;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --bg: #fffdf7;
+  --card: #ffffff;
+  --line: #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+/* ===== 共用選單（partials/menu.html） ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 12px 20px;
+  background: var(--card);
+  border-bottom: 2px solid var(--brand);
+}
+.site-brand {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--brand-dark);
+  text-decoration: none;
+  margin-right: auto;
+}
+.site-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.site-nav a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 18px;
+}
+.site-nav a:hover { background: #ccfbf1; }
+.site-nav a.active {
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+}
+.nav-toggle {
+  display: none;
+  font-size: 24px;
+  line-height: 1;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  cursor: pointer;
+}
+.include-fallback { padding: 12px 20px; color: var(--muted); }
+
+@media (max-width: 720px) {
+  .nav-toggle { display: block; }
+  .site-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    padding: 8px 0;
+  }
+  .site-nav.open { display: flex; }
+  .site-nav a { padding: 12px 14px; }
+}
+
+/* ===== 內容區 ===== */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+}
+main h1 { font-size: 34px; line-height: 1.35; margin: 0 0 16px; }
+main h2 { font-size: 26px; margin: 36px 0 12px; color: var(--brand-dark); }
+main a { color: var(--brand-dark); }
+.lead { font-size: 20px; color: #374151; }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+}
+.card h3 { margin: 0 0 8px; font-size: 21px; }
+.card p { margin: 0 0 12px; color: #4b5563; }
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff !important;
+  text-decoration: none;
+  font-weight: 700;
+}
+.btn:hover { background: var(--brand-dark); }
+
+/* ===== 共用頁尾（partials/footer.html） ===== */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 20px 40px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 16px;
+}
+.site-footer a { color: var(--brand-dark); }
