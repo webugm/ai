@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>地端電腦工作站設定講義｜郭俊良老師 AI 教室</title>
+  <meta name="description" content="挑一台 Windows 電腦做不關機的地端工作站：用乾淨 Google 帳號把雲端硬碟當 Muse、手機與地端 Agent 的共用工作區，照 12 章一步一步設定。">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <style>
+    .page-workstation { font-size: 18px; line-height: 1.8; }
+    .page-workstation h2 { margin-top: 2.2em; border-bottom: 3px solid var(--brand); padding-bottom: .25em; }
+    .page-workstation .toc { display: flex; flex-wrap: wrap; gap: .5em; margin: 1.2em 0; }
+    .page-workstation .toc a { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .25em .9em; text-decoration: none; color: var(--ink); }
+    .page-workstation .note { background: #fef9c3; border: 1px solid #fde68a; border-radius: 12px; padding: 1em 1.2em; }
+    .page-workstation .flow { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1em 1.2em; }
+    .page-workstation .flow .arrow { color: var(--brand); font-weight: 700; }
+    .page-workstation table { border-collapse: collapse; width: 100%; margin: 1em 0; background: var(--card); }
+    .page-workstation th, .page-workstation td { border: 1px solid var(--line); padding: .5em .7em; text-align: left; vertical-align: top; }
+    .page-workstation th { background: #ecfdf5; }
+    .page-workstation .copybox { position: relative; background: #111827; color: #f9fafb; border-radius: 12px; padding: 1em 1.2em; margin: 1em 0; }
+    .page-workstation .copybox pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-size: 16px; line-height: 1.7; }
+    .page-workstation .copybtn { position: absolute; top: .6em; right: .6em; background: var(--brand); color: #fff; border: 0; border-radius: 8px; padding: .35em .9em; font-size: 15px; cursor: pointer; }
+    .page-workstation .checklist { list-style: none; padding: 0; }
+    .page-workstation .checklist li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .6em .9em; margin: .5em 0; }
+    .page-workstation .checklist label { cursor: pointer; }
+    .page-workstation .checklist input { width: 1.3em; height: 1.3em; vertical-align: middle; margin-right: .5em; }
+    .page-workstation .tree { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1em 1.2em; white-space: pre-wrap; }
+    @media print { .page-workstation .copybtn { display: none; } }
+  </style>
+</head>
+<body>
+  <div data-include="menu"></div>
+
+  <main class="page-workstation">
+    <h1>地端電腦工作站 · 設定講義</h1>
+    <p><strong>明天到公司，照這份一步一步做</strong></p>
+    <p>挑一台 Windows 電腦做不關機的地端工作站：用一個乾淨的 Google 帳號，把 Google 雲端硬碟當成 Muse、手機與地端 Agent（Claude／Antigravity）的共用工作區。手機交代任務，地端電腦自己做，成品自動同步回雲端。</p>
+    <p>預估時間：約 60–90 分鐘 · 手機可看 · 可列印 · 指令可一鍵複製</p>
+    <div class="note">
+      <p><strong>先講清楚目前進度</strong></p>
+      <p>Muse 這邊尚未連接 Google Drive，要等你用乾淨帳號授權（步驟 4）。整份講義不需要你提供任何密碼或 API 金鑰——所有登入都在官方頁面自己輸入，不要寫進工作區、不要貼給任何人。</p>
+    </div>
+
+    <nav class="toc" aria-label="講義目錄">
+      <a href="#ch1">1 架構</a><a href="#ch2">2 材料</a><a href="#ch3">3 檢查電腦</a><a href="#ch4">4 連接 Drive</a><a href="#ch5">5 桌面版同步</a><a href="#ch6">6 資料夾</a><a href="#ch7">7 Claude</a><a href="#ch8">8 Antigravity</a><a href="#ch9">9 第一次測試</a><a href="#ch10">10 日常派工</a><a href="#ch11">11 卡關救援</a><a href="#ch12">12 現場清單</a>
+    </nav>
+
+    <h2 id="ch1">1 完成後的架構：任務怎麼流動</h2>
+    <p>核心想法只有一句：Google 雲端硬碟的「Agent工作區」是唯一的交接點。誰都不用直接連誰，檔案放進去、拿出來，就完成派工與回報。</p>
+    <div class="flow">
+      <p>① <strong>手機交代 Muse</strong>：你在手機跟 Muse 說要做什麼。</p>
+      <p class="arrow">↓</p>
+      <p>② <strong>Muse 放進雲端硬碟</strong>：任務檔放 01-任務，素材放 02-素材。</p>
+      <p class="arrow">↓</p>
+      <p>③ <strong>Windows 自動同步</strong>：Google 雲端硬碟桌面版把檔案同步到地端電腦。</p>
+      <p>④ <strong>Claude／Antigravity 工作</strong>：在「Agent工作區」資料夾裡讀任務、做成品。</p>
+      <p class="arrow">↓</p>
+      <p>⑤ <strong>成品與記錄同步回雲端</strong>：成品放 03-成品，記錄放 04-記錄。</p>
+      <p class="arrow">↓</p>
+      <p>⑥ <strong>Muse／手機查看</strong>：你打開手機或問 Muse，就能確認結果。</p>
+    </div>
+    <p>好處：地端電腦不用開遠端、不用固定 IP；Muse 不用碰你的個人檔案；乾淨帳號把工作區和私人資料完全隔開。</p>
+
+    <h2 id="ch2">2 需要的材料</h2>
+    <p>出門前先對一次。帳號類的只要「你自己能登入」就好，密碼不要寫下來帶著。</p>
+    <h3>必備</h3>
+    <ul>
+      <li>一台 Windows 10／11 64 位元電腦（桌機或筆電皆可，能長期插電不關機）</li>
+      <li>穩定電源與網路（插座不被隨手拔掉、網路整天可用）</li>
+      <li>一個乾淨的 Google 帳號——專門給工作區用，不是你的個人帳號；已開兩步驟驗證更好</li>
+      <li>Claude 可用帳號（能登入 Claude／Claude Code 的帳號）</li>
+      <li>Antigravity 用的 Google 帳號（可以就是上面那個乾淨帳號，管理最簡單）</li>
+      <li>你的手機（收驗證碼、最後查看測試結果）</li>
+      <li>足夠的硬碟空間——建議至少留 20 GB 以上空位給同步與成品（影片多就留更多）</li>
+      <li>安裝軟體的權限，以及符合公司資安規定（見步驟 3）</li>
+    </ul>
+    <h3>建議（有更好，沒有也能先做）</h3>
+    <ul>
+      <li>有線網路：比 Wi-Fi 穩，同步大檔不中斷</li>
+      <li>UPS 不斷電系統：跳電時電腦不直接斷電，同步不中斷</li>
+      <li>專用 Windows 使用者帳號：例如新增一個本機帳號專門跑工作站，跟日常帳號分開</li>
+      <li>Git for Windows：Claude Code 的建議搭配（可用 Bash 工具）</li>
+      <li>Chrome 瀏覽器：登入 Google／Claude 授權頁面最順</li>
+      <li>一張紙或手機備忘錄：記下電腦名稱、放的位置、設定了什麼（不記密碼）</li>
+    </ul>
+    <p><strong>不要準備、不要記錄：</strong>密碼、API 金鑰、驗證碼備份以外的任何金鑰文字。這些一律只在官方登入頁輸入，不進講義、不進工作區、不貼進聊天室。</p>
+
+    <h2 id="ch3">3 明天到公司：先檢查這台電腦</h2>
+    <p>先花 10 分鐘檢查，確認合格再安裝，省得裝到一半才發現不能用。</p>
+    <ol>
+      <li><strong>確認 Windows 版本與 64 位元</strong>：「設定 → 系統 → 系統資訊」：版本要是 Windows 10 或 11，系統類型要是「64 位元作業系統」。32 位元不能用，換一台。</li>
+      <li><strong>看磁碟剩餘空間</strong>：「檔案總管 → 本機」看 C 槽（或要放同步資料夾的槽）剩多少。建議至少 20 GB；之後要用「鏡像」同步，空間更要夠。</li>
+      <li><strong>確認網路</strong>：開瀏覽器隨便開幾個網站，確認整天都能連外網；有網路線就插有線。公司網路若有代理或封鎖下載，先問資訊人員。</li>
+      <li><strong>確認可以安裝軟體</strong>：你要有這台電腦的安裝權限（能按「是」通過系統詢問）。若是公司統一管理的電腦，先確認資安規定允許安裝 Google 雲端硬碟桌面版、Claude、Antigravity，並允許登入外部 Google 帳號並同步檔案——這一步不過關就先停下來問，不要硬裝。</li>
+      <li><strong>設定不關機：插電時永不睡眠</strong>：「設定 → 系統 → 電源與電池 → 螢幕與睡眠」（Windows 10 在「電源與睡眠」）：插電時「讓裝置進入睡眠」設為「永不」。螢幕可以設 5–10 分鐘自動關閉，省電又不影響工作。</li>
+      <li><strong>筆電另外注意</strong>：插電時蓋上蓋子的動作設為「不進行動作」（控制台 → 電源選項 → 選擇蓋上螢幕時的行為）；放在通風處、不要悶在抽屜或包包裡；長期插電若有「電池保養／限制充電 80%」選項可開啟。</li>
+      <li><strong>桌機另外注意</strong>：Windows Update 可能自動重開機：在「設定 → Windows Update → 進階選項 → 使用時間」設好你需要它工作的時段；更新後要重新登入，桌面版同步與 Agent 才會繼續跑。進階選項裡也可以看「重新啟動通知」，讓你知道要重開了。</li>
+      <li><strong>鎖定畫面習慣</strong>：人離開就按 Win+L 鎖定。電腦不關機不代表螢幕要開著給人看。</li>
+    </ol>
+
+    <h2 id="ch4">4 Muse 這邊：連接 Google Drive</h2>
+    <p>這一步讓 Muse 能把任務與素材放進雲端硬碟。可以在公司做，也可以在家先做。</p>
+    <ol>
+      <li><strong>打開連接連結</strong>：點下面的按鈕（頁面會標示 Connect Google Drive）。</li>
+      <li><strong>用「乾淨帳號」授權</strong>：登入時仔細看帳號名稱，選那個乾淨帳號，不要選到個人帳號。Muse 這邊只能連一個 Google Drive 帳號，連錯就要斷開重連。</li>
+      <li><strong>完成授權頁面的同意</strong>：照畫面指示允許存取。不用把密碼告訴 Muse，密碼只輸入在 Google 官方頁面。</li>
+      <li><strong>回聊天室說「我連好了」</strong>：回到「地端電腦工作站」聊天室說一聲，Muse 會先確認連接狀態，再建立「Agent工作區」資料夾（步驟 6 的結構）。</li>
+    </ol>
+    <p><a class="btn" href="https://agent.meta.ai/connectors/connect/google_drive" target="_blank" rel="noopener noreferrer">Connect Google Drive（連接 Google 雲端硬碟）↗</a></p>
+    <p>提醒：授權前先確認瀏覽器目前登入的是哪個帳號。若跳出個人帳號，選「使用其他帳號」切換到乾淨帳號再繼續。</p>
+
+    <h2 id="ch5">5 Windows：安裝 Google 雲端硬碟桌面版</h2>
+    <p>這支程式負責把雲端硬碟同步成電腦裡的一個資料夾，地端 Agent 就在那個資料夾工作。</p>
+    <ol>
+      <li><strong>只從 Google 官方下載</strong>：到 Google 官方下載頁下載 Windows 版（安裝檔 GoogleDriveSetup.exe）。不要從其他網站下載，避免假安裝檔。</li>
+      <li><strong>安裝</strong>：執行安裝檔，系統詢問是否允許變更時按「是」，照畫面完成。</li>
+      <li><strong>登入同一個乾淨帳號</strong>：開啟程式後登入，帳號必須和步驟 4 授權給 Muse 的是同一個乾淨帳號，兩邊才看得到同一個工作區。</li>
+      <li><strong>選擇同步方式：建議「鏡像」</strong>：工作列右下角點雲端硬碟圖示 → 設定（齒輪）→ 偏好設定 → 「雲端硬碟中的資料夾」→ 選鏡像檔案（Mirror files），並選好本機存放位置（例如 D:\GoogleDrive 或預設位置，記下路徑）。</li>
+      <li><strong>等第一次同步完成</strong>：看工作列圖示不再轉動、顯示同步完成，再進行下一步。同步完成前不要移動或刪除同步資料夾，以免檔案遺失或重複。</li>
+      <li><strong>確認看得到「Agent工作區」</strong>：打開檔案總管，進到同步資料夾，確認「Agent工作區」和裡面的子資料夾都在（若 Muse 還沒建好，先等步驟 4 完成再回來看）。</li>
+    </ol>
+    <p><a href="https://www.google.com/drive/download/" target="_blank" rel="noopener noreferrer">Google 官方下載頁 ↗</a></p>
+    <h3>串流 vs 鏡像，差在哪？</h3>
+    <table>
+      <tr><th>項目</th><th>串流（Stream）</th><th>鏡像（Mirror）★本用途建議</th></tr>
+      <tr><td>檔案在哪</td><td>主要在雲端，開到才下載到本機</td><td>雲端和本機各一份完整檔案</td></tr>
+      <tr><td>佔本機空間</td><td>很少</td><td>等於雲端檔案總量</td></tr>
+      <tr><td>離線可用</td><td>只有標記「可離線使用」的檔案</td><td>全部可用，程式沒開也能讀</td></tr>
+      <tr><td>適合地端 Agent？</td><td>讀寫可能等下載，較不穩定</td><td>是：實體檔案在本機，讀寫快又穩</td></tr>
+    </table>
+    <p>空間不足的備案：改用「串流」，但要對「Agent工作區」資料夾按右鍵 → 離線存取 → 「可離線使用」，確保 Agent 要用的檔案真的在本機。之後想換回鏡像，隨時可在偏好設定更改，換之前先等同步完成。</p>
+
+    <h2 id="ch6">6 資料夾結構與命名規則</h2>
+    <p>Muse 連好 Drive 後會建立這個結構；你也可以先在雲端硬碟手動建，兩邊一致即可。</p>
+    <div class="tree">Agent工作區/
+├─ 00-說明與規則/
+├─ 01-任務/
+├─ 02-素材/
+├─ 03-成品/
+├─ 04-記錄/
+└─ 99-封存/</div>
+    <table>
+      <tr><th>資料夾</th><th>誰放</th><th>誰讀</th><th>放什麼</th></tr>
+      <tr><td>00-說明與規則</td><td>你／Muse</td><td>地端 Agent</td><td>工作規則、命名規則、注意事項</td></tr>
+      <tr><td>01-任務</td><td>Muse</td><td>地端 Agent</td><td>每個任務一個檔案或子資料夾</td></tr>
+      <tr><td>02-素材</td><td>Muse／你</td><td>地端 Agent</td><td>圖片、文件、原始檔</td></tr>
+      <tr><td>03-成品</td><td>地端 Agent</td><td>Muse／手機</td><td>完成的成品檔</td></tr>
+      <tr><td>04-記錄</td><td>地端 Agent</td><td>Muse／你</td><td>完成時間、結果、遇到的問題</td></tr>
+      <tr><td>99-封存</td><td>Muse／你</td><td>—</td><td>已結案的舊任務</td></tr>
+    </table>
+    <h3>命名規則</h3>
+    <ul>
+      <li>任務與成品一律用日期-任務名稱，例如 2026-12-22-研習海報、2026-12-22-研習海報-成品.png。日期在前，排序自然照時間。</li>
+      <li>同一任務的檔案共用同一個前綴，成品、記錄才對得起來。</li>
+      <li>檔名不要用 \ / : * ? " &lt; &gt; | 這些符號，Windows 不能用。</li>
+    </ul>
+    <h3>任務檔範本（Muse 派工時照這個格式）</h3>
+    <div class="copybox"><button class="copybtn" type="button">複製</button><pre>任務名稱：2026-12-22-（任務名稱）
+目標：（要完成什麼，一句話講清楚）
+輸入素材：02-素材/（檔名）
+輸出成品：03-成品/2026-12-22-（任務名稱）-成品.（副檔名）
+限制：（尺寸／格式／風格／不能動的東西）
+完成標準：（怎樣算做完，寫成可檢查的條件）
+記錄要求：完成後在 04-記錄 寫完成時間、成品檔名、結果與問題。</pre></div>
+
+    <h2 id="ch7">7 Claude 設定（地端 Agent 之一）</h2>
+    <p>兩條路擇一：已有 Claude 桌面版就先用桌面版，不必重裝；要用指令派工，再裝 Claude Code。</p>
+    <h3>路線 A：Claude 桌面版（已有就用這個）</h3>
+    <ol>
+      <li><strong>開啟 Claude 桌面版並登入</strong>你的 Claude 帳號。</li>
+      <li><strong>開啟「Agent工作區」資料夾</strong>作為工作資料夾，確認它讀得到 01-任務 裡的檔案。</li>
+    </ol>
+    <h3>路線 B：Claude Code（PowerShell 安裝）</h3>
+    <ol>
+      <li><strong>（建議）先裝 Git for Windows</strong>：從 Git 官方網站下載安裝，全部按預設即可。裝了之後 Claude Code 可用 Bash 工具；沒裝也能用 PowerShell，不擋路。</li>
+      <li><strong>打開 PowerShell</strong>：按 Win+X，選「Windows PowerShell」或「終端機」。確認開頭是 PS C:\（有 PS 才是 PowerShell）。不需要用系統管理員身分。</li>
+      <li><strong>貼上官方安裝指令，按 Enter</strong>（下載期間畫面可能沒進度顯示，等它跑完出現完成訊息，不要中途關視窗）：
+        <div class="copybox"><button class="copybtn" type="button">複製</button><pre>irm https://claude.ai/install.ps1 | iex</pre></div></li>
+      <li><strong>開一個新的 PowerShell 視窗，確認版本</strong>（有顯示版本號就是裝好了。找不到指令就看步驟 11）：
+        <div class="copybox"><button class="copybtn" type="button">複製</button><pre>claude --version</pre></div></li>
+      <li><strong>在「Agent工作區」開啟並登入</strong>：先用檔案總管進到 Agent工作區資料夾，在路徑列輸入 powershell 按 Enter（或在 PowerShell 用 cd 切過去），然後執行：
+        <div class="copybox"><button class="copybtn" type="button">複製</button><pre>claude</pre></div>
+        第一次會開瀏覽器要你登入 Claude 帳號，照畫面完成；若詢問是否信任這個資料夾，確認路徑是 Agent工作區再同意。</li>
+    </ol>
+    <p>帳密原則：登入只在官方頁面輸入，不要把帳號密碼或金鑰寫進任何檔案或指令裡。</p>
+
+    <h2 id="ch8">8 Antigravity 設定（地端 Agent 之二）</h2>
+    <p>桌面版與 CLI 先擇一完成即可，不要第一天兩套都裝，免得混亂。之後需要再補另一套。</p>
+    <h3>路線 A：Antigravity 桌面版</h3>
+    <ol>
+      <li><strong>從官方網站下載 Windows 版</strong>：到 antigravity.google/download，選 Windows 版（一般電腦選 x64）下載安裝。</li>
+      <li><strong>開啟並登入 Google 帳號</strong>：建議用那個乾淨帳號，和工作區同一個，管理最單純。</li>
+      <li><strong>開啟「Agent工作區」資料夾</strong>：確認它讀得到 01-任務；若詢問信任／權限範圍，只給這個資料夾，不要給整個硬碟。</li>
+    </ol>
+    <p><a href="https://antigravity.google/download" target="_blank" rel="noopener noreferrer">Antigravity 官方下載頁 ↗</a></p>
+    <h3>路線 B：Antigravity CLI（agy）</h3>
+    <ol>
+      <li><strong>打開 PowerShell</strong>（Win+X → Windows PowerShell，開頭是 PS C:\）。</li>
+      <li><strong>貼上官方安裝指令，按 Enter</strong>：
+        <div class="copybox"><button class="copybtn" type="button">複製</button><pre>irm https://antigravity.google/cli/install.ps1 | iex</pre></div></li>
+      <li><strong>開一個新的 PowerShell 視窗，確認版本</strong>（有版本號就是裝好了；找不到指令看步驟 11）：
+        <div class="copybox"><button class="copybtn" type="button">複製</button><pre>agy --version</pre></div></li>
+      <li><strong>在「Agent工作區」開啟並登入</strong>：切換到 Agent工作區資料夾後執行 agy，選 Google 登入，照瀏覽器畫面完成；信任範圍一樣只限這個資料夾。</li>
+    </ol>
+
+    <h2 id="ch9">9 第一次測試：跑通整條流程</h2>
+    <p>不要一開始就派真任務。先用這個小測試確認「手機 → 雲端 → 地端 → 雲端 → 手機」整圈通。</p>
+    <ol>
+      <li><strong>Muse 放測試任務</strong>：回聊天室跟 Muse 說「我連好了，請放測試任務」，Muse 會在 01-任務 放下面的測試任務檔（你也可以自己建檔貼上，先驗證同步）。</li>
+      <li><strong>Windows 等同步</strong>：看工作列雲端硬碟圖示，確認同步完成，打開 01-任務 看得到測試任務檔。</li>
+      <li><strong>地端 Agent 執行</strong>：用 Claude 或 Antigravity 開啟 Agent工作區，貼上「地端 Agent 指令」讓它照做。</li>
+      <li><strong>確認成品與記錄</strong>：03-成品 出現 test-result.txt，04-記錄 有完成記錄，內容有完成時間與結果。</li>
+      <li><strong>手機／Muse 查看</strong>：等同步完成後，用手機開雲端硬碟（乾淨帳號）或問 Muse，確認雲端看得到成品與記錄。這一步看到，整套系統就算通了。</li>
+    </ol>
+    <h3>測試任務文字（放進 01-任務）</h3>
+    <div class="copybox"><button class="copybtn" type="button">複製</button><pre>任務名稱：連通測試
+目標：確認地端工作站能讀任務、寫成品、寫記錄，並同步回雲端。
+輸入素材：無
+輸出成品：03-成品/test-result.txt，內容寫一行「地端工作站連通測試成功」，並加上完成日期時間。
+限制：只在 Agent工作區資料夾內讀寫，不更動其他檔案。
+完成標準：03-成品 有 test-result.txt；04-記錄 有完成記錄；兩者都同步回雲端。
+記錄要求：完成後在 04-記錄 寫完成時間、成品檔名與結果。</pre></div>
+    <h3>地端 Agent 指令（貼給 Claude／Antigravity）</h3>
+    <div class="copybox"><button class="copybtn" type="button">複製</button><pre>請讀取目前資料夾 01-任務 裡的「連通測試」任務檔，照裡面的目標、輸出成品、限制與完成標準執行。成品放 03-成品，記錄放 04-記錄。只在這個 Agent工作區資料夾內讀寫，不要更動其他檔案。做完後告訴我：成品檔名、記錄檔名、完成時間。</pre></div>
+
+    <h2 id="ch10">10 日常派工 SOP 與安全規則</h2>
+    <h3>每天派工的固定流程</h3>
+    <ol>
+      <li><strong>你在手機交代 Muse</strong>要做什麼、素材在哪。</li>
+      <li>Muse 把任務檔放 01-任務、素材放 02-素材，檔名用「日期-任務名稱」。</li>
+      <li><strong>地端 Agent 讀任務執行</strong>（你在電腦前啟動，或之後再研究自動啟動；第一天先手動確認流程）。</li>
+      <li>成品進 03-成品、記錄進 04-記錄，自動同步回雲端。</li>
+      <li>Muse／手機確認結果，你驗收後，舊任務搬到 99-封存。</li>
+    </ol>
+    <h3>完成回報格式（地端 Agent 寫進 04-記錄）</h3>
+    <div class="copybox"><button class="copybtn" type="button">複製</button><pre>任務名稱：2026-12-22-（任務名稱）
+執行 Agent：（Claude／Antigravity）
+完成時間：2026-12-22 15:30
+成品檔案：03-成品/（檔名）
+結果：（成功／部分完成／失敗）
+遇到的問題：（沒有就寫「無」）
+下一步建議：（需要你確認或補素材的地方）</pre></div>
+    <h3>避免檔案衝突與塞爆空間</h3>
+    <ul>
+      <li>同一時間只讓一個 Agent 改同一個檔案。Claude 和 Antigravity 不要同時開同一個任務；要分工就分不同任務、不同檔案。</li>
+      <li>檔案還在同步時不要改名、移動或刪除；等同步圖示靜止再動。</li>
+      <li>大影片只放最終版或壓縮版進工作區，原始大檔留在地端其他位置，不要讓雲端和同步被塞滿。</li>
+      <li>成品定版後加註版本或日期，不要一直覆寫同一個檔名到分不清哪版。</li>
+    </ul>
+    <h3>安全紅線</h3>
+    <p>工作區永遠不要放：密碼、API 金鑰、證件影本、個人檔案、學員個資。工作區是給 Agent 讀寫的，只放任務需要的東西。</p>
+    <p>乾淨帳號開兩步驟驗證，並確認復原方式可用。Agent 的信任／權限範圍只給 Agent工作區資料夾。</p>
+
+    <h2 id="ch11">11 常見卡關救援</h2>
+    <table>
+      <tr><th>狀況</th><th>先這樣處理</th></tr>
+      <tr><td>連錯帳號（Muse 連到個人帳號）</td><td>先斷開該連接，再用步驟 4 的連結重新授權，登入時選乾淨帳號。Windows 桌面版也要確認登入的是同一個乾淨帳號，兩邊一致才看得到同一工作區。</td></tr>
+      <tr><td>同步一直沒完成</td><td>點工作列雲端硬碟圖示看進度與錯誤訊息；確認網路正常、硬碟空間足夠；大檔本來就久，先等。同步中不要移動或刪除資料夾。</td></tr>
+      <tr><td>找不到 Agent工作區</td><td>先確認 Muse 已連好 Drive 並建好資料夾；再確認 Windows 桌面版登入的是同一個帳號、同步已完成；用檔案總管搜尋「Agent工作區」。鏡像模式在你選的本機位置，串流模式在虛擬磁碟（常是 G:\）。</td></tr>
+      <tr><td>claude／agy 指令找不到</td><td>先關掉終端機、開一個新視窗再試（安裝後 PATH 要新視窗才生效）。還不行，確認你開的是 PowerShell 不是 CMD（開頭要有 PS）；再不行就重跑一次安裝指令，並看官方疑難排解頁（見來源連結）。</td></tr>
+      <tr><td>電腦睡著了</td><td>回步驟 3 重設：插電時睡眠設「永不」；筆電蓋蓋子設「不進行動作」；確認電源計畫沒有被公司政策改回去。</td></tr>
+      <tr><td>公司網路擋下載</td><td>不要找來路不明的鏡像站。先確認是代理或防火牆擋住官方網域，請資訊人員放行或協助安裝；這也是步驟 3 先問資安規定的原因。</td></tr>
+      <tr><td>權限不足、裝不了</td><td>需要管理員權限或公司統一部署時，找資訊人員協助，不要用破解或繞過的方式。Claude Code 與 Antigravity CLI 本身不需要管理員身分。</td></tr>
+      <tr><td>同步衝突、出現副本檔</td><td>通常是同一個檔案被兩邊同時改。先停下其中一邊的 Agent，比較兩個版本，保留正確的、把另一份改名或搬到 99-封存，等同步完成再繼續。之後遵守「同一時間一個 Agent 改一個檔」。</td></tr>
+      <tr><td>更新後電腦重開、Agent 停了</td><td>重新登入 Windows，確認雲端硬碟桌面版有啟動並同步，再重新開啟 Agent。把「使用時間」設好，減少工作時段被重開。</td></tr>
+    </table>
+
+    <h2 id="ch12">12 明天現場勾選清單</h2>
+    <p>照順序打勾（點一下即可，列印出來用筆勾也可以）。目前進度：<strong id="checkProgress">0 / 14</strong></p>
+    <ul class="checklist" id="checklist">
+      <li><label><input type="checkbox">挑好電腦：Windows 10／11、64 位元、空間足夠（步驟 3）</label></li>
+      <li><label><input type="checkbox">確認公司資安規定允許安裝與同步（步驟 3）</label></li>
+      <li><label><input type="checkbox">電源接好，插電時睡眠設「永不」，螢幕可自動關閉（步驟 3）</label></li>
+      <li><label><input type="checkbox">乾淨 Google 帳號已開兩步驟驗證（步驟 2、10）</label></li>
+      <li><label><input type="checkbox">Muse 已用乾淨帳號連接 Google Drive，並回聊天室說「我連好了」（步驟 4）</label></li>
+      <li><label><input type="checkbox">Windows 已安裝雲端硬碟桌面版，登入同一個乾淨帳號（步驟 5）</label></li>
+      <li><label><input type="checkbox">同步方式選「鏡像」（或串流＋Agent工作區可離線使用），第一次同步完成（步驟 5）</label></li>
+      <li><label><input type="checkbox">檔案總管看得到 Agent工作區 與 00–04、99 子資料夾（步驟 6）</label></li>
+      <li><label><input type="checkbox">Claude 可用：桌面版已登入，或 claude --version 有版本號（步驟 7）</label></li>
+      <li><label><input type="checkbox">Antigravity 可用：桌面版已登入，或 agy --version 有版本號（步驟 8）</label></li>
+      <li><label><input type="checkbox">Agent 只開啟／只信任 Agent工作區 資料夾（步驟 7、8）</label></li>
+      <li><label><input type="checkbox">測試任務已放進 01-任務 並同步到 Windows（步驟 9）</label></li>
+      <li><label><input type="checkbox">03-成品 有 test-result.txt，04-記錄 有完成記錄（步驟 9）</label></li>
+      <li><label><input type="checkbox">手機／Muse 在雲端看得到成品與記錄（步驟 9）</label></li>
+    </ul>
+    <h3>完成標準（全部成立才算架好）</h3>
+    <p>① 電腦插電不睡眠、網路穩定；② Muse 與 Windows 用同一個乾淨帳號看到同一個 Agent工作區；③ 至少一個地端 Agent（Claude 或 Antigravity）能在工作區讀寫；④ 連通測試整圈跑通，手機看得到成品與記錄；⑤ 工作區裡沒有任何密碼、金鑰或個人檔案。</p>
+    <p>全部打勾後，回「地端電腦工作站」聊天室告訴 Muse 結果，我們再一起派第一個真任務。</p>
+
+    <h2>官方來源</h2>
+    <p>查核日期：2026-12-20。安裝指令與同步方式以官方頁面為準；若畫面與講義不同，照官方頁面操作。</p>
+    <ul>
+      <li>Google 雲端硬碟桌面版官方下載頁：<a href="https://www.google.com/drive/download/" target="_blank" rel="noopener noreferrer">google.com/drive/download ↗</a></li>
+      <li>Google 官方說明「串流與鏡像檔案」：<a href="https://support.google.com/drive/answer/13401938" target="_blank" rel="noopener noreferrer">support.google.com/drive/answer/13401938 ↗</a></li>
+      <li>Claude Code 官方設定文件（Windows 安裝指令）：<a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">code.claude.com/docs/en/setup ↗</a></li>
+      <li>Claude Code 終端機新手指南：<a href="https://code.claude.com/docs/en/terminal-guide" target="_blank" rel="noopener noreferrer">code.claude.com/docs/en/terminal-guide ↗</a></li>
+      <li>Claude 桌面版快速入門：<a href="https://code.claude.com/docs/en/desktop-quickstart" target="_blank" rel="noopener noreferrer">code.claude.com/docs/en/desktop-quickstart ↗</a></li>
+      <li>Antigravity 官方下載頁：<a href="https://antigravity.google/download" target="_blank" rel="noopener noreferrer">antigravity.google/download ↗</a></li>
+      <li>Antigravity 官方入門文件：<a href="https://antigravity.google/docs/getting-started" target="_blank" rel="noopener noreferrer">antigravity.google/docs/getting-started ↗</a></li>
+      <li>Muse 連接 Google Drive：<a href="https://agent.meta.ai/connectors/connect/google_drive" target="_blank" rel="noopener noreferrer">agent.meta.ai/connectors/connect/google_drive ↗</a></li>
+    </ul>
+    <p>地端電腦工作站設定講義 · 郭俊良老師專用 · 查核日期 2026-12-20</p>
+  </main>
+
+  <div data-include="footer"></div>
+  <script src="../assets/js/include.js"></script>
+  <script>
+    document.querySelectorAll('.page-workstation .copybtn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.parentElement.querySelector('pre').innerText;
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = '已複製';
+          setTimeout(function () { btn.textContent = '複製'; }, 1500);
+        });
+      });
+    });
+    var boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    var progress = document.getElementById('checkProgress');
+    function updateProgress() {
+      var done = 0;
+      boxes.forEach(function (b) { if (b.checked) done++; });
+      progress.textContent = done + ' / ' + boxes.length;
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', updateProgress); });
+  </script>
+</body>
+</html>
