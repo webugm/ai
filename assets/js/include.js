@@ -59,7 +59,7 @@
   function load(name) {
     var el = document.querySelector('[data-include="' + name + '"]');
     if (!el) return;
-    fetch(new URL("partials/" + name + ".html", root))
+    fetch(new URL("partials/" + name + ".html", root), { cache: "no-cache" })
       .then(function (res) {
         if (!res.ok) throw new Error(res.status);
         return res.text();
